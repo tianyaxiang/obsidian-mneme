@@ -1,0 +1,10 @@
+{
+  "id": "neurapress-mneme",
+  "name": "Mneme 错题库",
+  "version": "0.2.0",
+  "minAppVersion": "1.7.2",
+  "description": "初高中错题库：拍照/录入错题，按学科、知识点、错因分类，艾宾浩斯间隔复习，勾选错题一键组卷打印（可选附答案、留作答区）。",
+  "author": "NeuraPress",
+  "authorUrl": "https://neurapress.com",
+  "isDesktopOnly": false
+}

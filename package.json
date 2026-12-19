@@ -1,0 +1,37 @@
+{
+  "name": "obsidian-mneme",
+  "version": "0.2.0",
+  "description": "Mneme — Obsidian 错题库（初高中错题收集、艾宾浩斯复习、组卷打印）",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node tools/cli.mjs dev",
+    "build": "tsc -noEmit -skipLibCheck && node tools/cli.mjs build",
+    "build:zip": "pnpm run build && node tools/cli.mjs package",
+    "check": "node tools/cli.mjs check",
+    "version": "node tools/cli.mjs version",
+    "test": "node tools/cli.mjs test",
+    "deploy:vault": "node tools/cli.mjs deploy",
+    "test:obsidian": "node tools/cli.mjs obsidian",
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "author": "NeuraPress",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@eslint/json": "0.14.0",
+    "@types/node": "^22.20.5",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "eslint-plugin-obsidianmd": "0.4.2",
+    "obsidian": "1.14.4",
+    "prettier": "3.9.10",
+    "tslib": "2.4.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1"
+  }
+}

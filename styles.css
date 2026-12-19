@@ -1,0 +1,960 @@
+/* ==========================================================================
+   Library & Shared Layout
+   ========================================================================== */
+
+.mneme-library {
+  padding: var(--size-4-4);
+  container-type: inline-size;
+}
+.mneme-hidden {
+  display: none !important;
+}
+.mneme-today {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-3);
+  margin-bottom: var(--size-4-3);
+  padding: var(--size-4-3) var(--size-4-4);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+.mneme-today-title {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.mneme-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-3);
+}
+.mneme-stat {
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  padding: var(--size-4-2) var(--size-4-3);
+}
+.mneme-stat-value {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+.mneme-stat-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.mneme-weak,
+.mneme-filters,
+.mneme-active-filters,
+.mneme-toolbar,
+.mneme-chips,
+.mneme-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-3);
+}
+.mneme-student-host {
+  display: contents;
+}
+.mneme-student-switcher {
+  font-weight: 600;
+}
+.mneme-chip {
+  font-size: var(--font-ui-small);
+}
+.mneme-chip.is-active,
+.mneme-filter-toggle.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+.mneme-active-filters {
+  margin-top: calc(var(--size-4-2) * -1);
+}
+.mneme-active-pill {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.mneme-clear-filters {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+/* Filters stay folded until asked for, at any width. */
+.mneme-filters:not(.is-open) select:not(.mneme-student-switcher),
+.mneme-filters:not(.is-open) .mneme-due-toggle {
+  display: none;
+}
+.mneme-filters input[type='search'] {
+  flex: 1;
+  min-width: 8em;
+}
+.mneme-due-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+}
+
+/* Knowledge mastery: the chip fills up as more of its mistakes are mastered. */
+.mneme-mastery {
+  background: linear-gradient(
+    to right,
+    rgba(var(--color-green-rgb), 0.25) var(--mneme-mastery, 0%),
+    var(--interactive-normal) var(--mneme-mastery, 0%)
+  );
+}
+
+/* Library toolbar, selection bar and mistake rows. */
+.mneme-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--size-2-3) 0;
+  background: var(--background-primary);
+}
+.mneme-toolbar-row,
+.mneme-selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+.mneme-more-actions {
+  display: none;
+}
+.mneme-selection-bar {
+  padding: var(--size-2-3) var(--size-4-2);
+  border-radius: var(--radius-m);
+  background: var(--background-modifier-hover);
+}
+.mneme-selection-count {
+  font-weight: 600;
+  margin-right: var(--size-4-2);
+}
+.mneme-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+.mneme-row:hover {
+  background: var(--background-secondary-alt);
+}
+.mneme-row.is-selected {
+  background: var(--background-modifier-hover);
+}
+.mneme-row-main {
+  flex: 1;
+  min-width: 0;
+}
+.mneme-row-title {
+  font-weight: 500;
+  cursor: pointer;
+}
+.mneme-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2-2);
+  margin-top: var(--size-2-2);
+}
+.mneme-tag {
+  font-size: var(--font-ui-smaller);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: 0 var(--size-2-3);
+}
+.mneme-reason {
+  color: var(--text-error);
+}
+.mneme-row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--size-2-1);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.mneme-row-links {
+  display: flex;
+  gap: var(--size-4-2);
+}
+.mneme-row-links a {
+  cursor: pointer;
+}
+.mneme-status-mastered {
+  color: var(--text-success);
+}
+.mneme-status-reviewing {
+  color: var(--text-accent);
+}
+.mneme-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-4-3);
+  color: var(--text-muted);
+  padding: var(--size-4-6);
+  text-align: center;
+}
+.mneme-more {
+  display: block;
+  margin: var(--size-4-3) auto;
+}
+.mneme-welcome {
+  max-width: 620px;
+  margin: var(--size-4-6) auto;
+  padding: var(--size-4-4) var(--size-4-6);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+}
+.mneme-welcome ol {
+  padding-left: 1.4em;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Forms, Sliders & Image Capture
+   ========================================================================== */
+
+.mneme-area {
+  flex-direction: column;
+  align-items: stretch;
+}
+.mneme-area textarea {
+  width: 100%;
+}
+.mneme-area .setting-item-control {
+  flex-direction: column;
+  align-items: stretch;
+}
+.mneme-slider-value {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  min-width: 4em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.setting-item.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.mneme-suggest-chips {
+  margin: var(--size-2-2) 0 0;
+  width: 100%;
+}
+.mneme-image-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+.mneme-hint {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.mneme-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+.mneme-thumb {
+  max-height: 80px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--background-modifier-border);
+}
+.mneme-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-6);
+  border: 2px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  color: var(--text-muted);
+}
+.mneme-drop.is-over {
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}
+.mneme-capture-list {
+  margin: var(--size-4-3) 0;
+}
+.mneme-capture-item {
+  position: relative;
+}
+.mneme-capture-item .mneme-thumb {
+  max-height: 110px;
+}
+.mneme-capture-index {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  padding: 0 5px;
+  border-radius: var(--radius-s);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+}
+.mneme-capture-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  padding: 0 6px;
+  height: auto;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Review Dialog (fixed height so actions never jump between cards)
+   ========================================================================== */
+
+.modal.mneme-review {
+  width: min(860px, 94vw);
+  height: min(720px, 90vh);
+}
+.mneme-review .modal-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.mneme-review-head {
+  flex-shrink: 0;
+  margin-bottom: var(--size-4-3);
+}
+.mneme-review-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.mneme-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+}
+.mneme-progress-bar {
+  height: 100%;
+  background: var(--interactive-accent);
+  transition: width 0.2s ease;
+}
+.mneme-review-line {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--size-2-3) 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+.mneme-review-meta {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-bottom: var(--size-4-2);
+}
+.mneme-stars {
+  color: var(--color-yellow);
+}
+.mneme-review-question {
+  font-size: 1.05em;
+  padding: var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+.mneme-review-question img,
+.mneme-review-answer img {
+  max-width: 100%;
+  max-height: 50vh;
+}
+.mneme-attempt {
+  width: 100%;
+  margin-top: var(--size-4-3);
+  resize: vertical;
+}
+.mneme-review-answer {
+  border-top: 1px dashed var(--background-modifier-border);
+  margin-top: var(--size-4-3);
+  padding-top: var(--size-4-2);
+}
+.mneme-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--size-4-3);
+}
+.mneme-compare-col,
+.mneme-review-block {
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+}
+.mneme-review-block {
+  margin-top: var(--size-4-3);
+}
+.mneme-compare-answer {
+  border-color: rgba(var(--color-green-rgb), 0.6);
+  background: rgba(var(--color-green-rgb), 0.06);
+}
+.mneme-compare-title {
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: var(--size-2-2);
+}
+.mneme-attempt-text {
+  white-space: pre-wrap;
+}
+.mneme-last-time summary,
+.mneme-quick-note summary {
+  cursor: pointer;
+}
+.mneme-last-time summary,
+div.mneme-last-time {
+  color: var(--text-error);
+}
+.mneme-quick-note summary {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.mneme-quick-note-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--size-2-2);
+}
+.mneme-review-similar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.mneme-review-similar a,
+.mneme-weak-link {
+  cursor: pointer;
+}
+.mneme-weak-link {
+  display: block;
+}
+.mneme-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin-top: var(--size-4-4);
+  padding-top: var(--size-4-2);
+  background: var(--background-primary);
+}
+.mneme-review-actions-left,
+.mneme-review-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+.mneme-review-actions-right {
+  margin-left: auto;
+}
+/* After the reveal, grading is the one thing to do: three equal buttons across the dialog. */
+.mneme-review-actions.is-grading {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+.mneme-review-actions.is-grading .mneme-review-actions-right {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-left: 0;
+}
+.mneme-review-actions.is-grading .mneme-review-actions-right button {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}
+.mneme-review-actions.is-grading .mneme-review-actions-left button {
+  font-size: var(--font-ui-smaller);
+}
+
+/* ==========================================================================
+   Paper Dialog, Print Preview & A4 Print Styles
+   ========================================================================== */
+
+.mneme-paper-modal {
+  width: min(1240px, 96vw);
+  height: min(900px, 92vh);
+}
+.mneme-paper-modal .modal-content {
+  height: 100%;
+  overflow: hidden;
+}
+.mneme-paper-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: var(--size-4-4);
+  height: 100%;
+}
+.mneme-paper-form {
+  overflow-y: auto;
+  padding-right: var(--size-4-2);
+}
+.mneme-presets {
+  padding-bottom: var(--size-4-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.mneme-presets-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+.mneme-paper-buttons {
+  position: sticky;
+  bottom: 0;
+  background: var(--background-primary);
+}
+.modal.mneme-paper-modal .setting-item.mneme-paper-buttons:not(.setting-item-heading) {
+  /* Outranks Obsidian's `.modal:not(.mod-settings) .setting-item:not(.setting-item-heading)`,
+     which makes setting rows in dialogs transparent. */
+  background-color: var(--modal-background, var(--background-primary));
+  border-top: 1px solid var(--background-modifier-border);
+  z-index: 1;
+}
+.mneme-paper-preview {
+  position: relative;
+  min-height: 0;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+.mneme-preview-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.mneme-preview-status {
+  position: absolute;
+  top: var(--size-4-2);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--size-2-2) var(--size-4-3);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  box-shadow: var(--shadow-s);
+}
+
+/* Papers read as notes, too. */
+.mneme-paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 2em;
+  text-align: center;
+  color: var(--text-muted);
+}
+.mneme-paper-meta span {
+  white-space: nowrap;
+}
+.mneme-space {
+  border-bottom: 1px dashed var(--background-modifier-border);
+}
+.mneme-page-break {
+  border-top: 2px dashed var(--background-modifier-border);
+  margin: var(--size-4-6) 0;
+}
+.mneme-mark {
+  text-align: right;
+}
+.mneme-correction {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  min-height: 4em;
+  padding: var(--size-2-2) var(--size-4-2);
+  color: var(--text-muted);
+}
+.mneme-notebook-title {
+  margin-top: var(--size-4-2);
+  font-weight: 600;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+.mneme-print-holder,
+.mneme-print-frame {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 210mm;
+  height: 297mm;
+  border: 0;
+  visibility: hidden;
+}
+.mneme-preview-more {
+  margin: 8mm 0;
+  padding: 3mm;
+  border: 1px dashed #999;
+  color: #666;
+  text-align: center;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm;
+}
+body.mneme-print {
+  background: #fff;
+  color: #000;
+  font-family: 'Songti SC', SimSun, 'PingFang SC', 'Microsoft YaHei', serif;
+  font-size: 11pt;
+  line-height: 1.6;
+  margin: 0;
+  overflow: visible;
+}
+.mneme-print h1 {
+  text-align: center;
+  font-size: 18pt;
+  margin: 0 0 6pt;
+}
+.mneme-print h2 {
+  font-size: 13pt;
+  margin: 14pt 0 6pt;
+  border-bottom: 1px solid #000;
+}
+.mneme-print code,
+.mneme-print pre {
+  font-family: Consolas, Menlo, monospace;
+}
+.mneme-print img {
+  max-width: 100%;
+  max-height: 120mm;
+}
+.mneme-print .mneme-print-holder {
+  position: static;
+  visibility: visible;
+  width: auto;
+  height: auto;
+}
+.mneme-print .mneme-paper-meta {
+  color: #000;
+  margin-bottom: 12pt;
+}
+.mneme-print .mneme-question {
+  break-inside: avoid;
+  margin-bottom: 8pt;
+}
+.mneme-print .mneme-space {
+  border-bottom: 1px dashed #bbb;
+}
+.mneme-print .mneme-page-break {
+  break-before: page;
+  border: 0;
+  margin: 0;
+}
+.mneme-print .mneme-correction {
+  border-color: #999;
+  color: #666;
+}
+.mneme-print .mneme-notebook-title {
+  color: #444;
+  font-size: 10pt;
+}
+.mneme-print .callout-fold,
+.mneme-print .collapse-indicator,
+.mneme-print .copy-code-button,
+.mneme-print .heading-collapse-indicator {
+  display: none;
+}
+.mneme-print .callout-content {
+  display: block;
+}
+.mneme-print.mneme-columns-2 .mneme-page:not(.mneme-page-plain) {
+  column-count: 2;
+  column-gap: 10mm;
+  column-rule: 1px solid #ccc;
+}
+.mneme-print.mneme-columns-2 h1,
+.mneme-print.mneme-columns-2 .mneme-paper-meta {
+  column-span: all;
+}
+
+@media screen {
+  body.mneme-preview {
+    background: #d9d9d9;
+    padding: 12px 0;
+    overflow-y: auto;
+  }
+  body.mneme-preview .mneme-print-holder {
+    box-sizing: border-box;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 18mm 16mm;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  body.mneme-preview .mneme-page-break {
+    position: relative;
+    margin: 10mm -16mm;
+    border-top: 12px solid #d9d9d9;
+  }
+  body.mneme-preview .mneme-page-break::after {
+    content: '下一页';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9pt;
+    color: #888;
+  }
+}
+
+@media print {
+  body.mneme-preview {
+    zoom: 1 !important;
+  }
+  .mneme-question {
+    break-inside: avoid;
+  }
+  .mneme-page-break {
+    break-before: page;
+    border: 0;
+    margin: 0;
+  }
+  .mneme-preview-more {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Learning Report & Charts
+   ========================================================================== */
+
+.mneme-report {
+  padding: var(--size-4-4);
+}
+.mneme-report-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+}
+.mneme-report-head h2 {
+  margin: 0;
+}
+.mneme-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--size-4-4);
+  margin-top: var(--size-4-4);
+}
+.mneme-chart {
+  padding: var(--size-4-3);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+.mneme-chart-title {
+  font-weight: 600;
+  margin-bottom: var(--size-4-3);
+}
+.mneme-columns {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 160px;
+}
+.mneme-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mneme-column:hover .mneme-column-fill {
+  opacity: 0.8;
+}
+.mneme-column-value,
+.mneme-column-label {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.mneme-column-track {
+  flex: 1;
+  width: 100%;
+  max-width: 28px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.mneme-column-fill {
+  width: 100%;
+  min-height: 0;
+  background: var(--interactive-accent);
+  border-radius: 4px 4px 0 0;
+}
+.mneme-rank {
+  display: grid;
+  grid-template-columns: minmax(4em, 8em) 1fr auto;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-2-3);
+  padding: 2px 4px;
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-small);
+}
+.mneme-rank.is-clickable {
+  cursor: pointer;
+}
+.mneme-rank.is-clickable:hover {
+  background: var(--background-modifier-hover);
+}
+.mneme-rank-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a.mneme-rank-label {
+  cursor: pointer;
+}
+.mneme-rank-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--background-modifier-border);
+}
+.mneme-rank-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--interactive-accent);
+}
+.mneme-rank-value {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Note & Exam Cards
+   ========================================================================== */
+
+.mneme-card {
+  padding: var(--size-4-2) var(--size-4-3);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+}
+.mneme-card-line,
+.mneme-card-actions,
+.mneme-card-history,
+.mneme-card-similar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+.mneme-card-history,
+.mneme-card-actions {
+  margin-top: var(--size-2-3);
+}
+.mneme-card-muted,
+.mneme-card-similar {
+  color: var(--text-muted);
+}
+.mneme-card-similar a {
+  cursor: pointer;
+}
+.mneme-card-history span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--text-on-accent);
+}
+.mneme-mark-good {
+  background: var(--color-green);
+}
+.mneme-mark-hard {
+  background: var(--color-yellow);
+}
+.mneme-mark-again {
+  background: var(--color-red);
+}
+.mneme-card-score {
+  font-weight: 600;
+}
+.mneme-card-done {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+
+/* ==========================================================================
+   Responsive Rules (Narrow Panes & Phones)
+   ========================================================================== */
+
+@container (max-width: 560px) {
+  .mneme-stats {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: var(--size-2-2);
+  }
+  .mneme-stat {
+    padding: var(--size-2-2) var(--size-2-3);
+  }
+  .mneme-stat-value {
+    font-size: 1.05em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mneme-weak {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mneme-weak > * {
+    flex-shrink: 0;
+  }
+  .mneme-filter-toggle,
+  .mneme-more-actions {
+    display: inline-flex;
+  }
+  .mneme-toolbar .mneme-secondary {
+    display: none;
+  }
+  .mneme-toolbar {
+    position: static;
+  }
+  /* Selected rows' actions stay in reach at the bottom while scrolling the list. */
+  .mneme-selection-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    box-shadow: var(--shadow-s);
+  }
+  .mneme-row-side {
+    font-size: var(--font-ui-smaller);
+  }
+}
+
+/* Paper dialog on a phone: one scrolling column, options then preview, buttons pinned. */
+@media (max-width: 760px) {
+  .mneme-paper-modal .modal-content {
+    overflow-y: auto;
+  }
+  .mneme-paper-layout {
+    display: block;
+    height: auto;
+  }
+  .mneme-paper-form {
+    overflow: visible;
+    padding-right: 0;
+  }
+  .mneme-paper-preview {
+    height: 70vh;
+    margin-top: var(--size-4-3);
+  }
+}
