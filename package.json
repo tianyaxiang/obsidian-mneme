@@ -19,6 +19,22 @@
   "engines": {
     "node": ">=20.15"
   },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "spaced-repetition",
+    "mistakes",
+    "study",
+    "education"
+  ],
+  "homepage": "https://github.com/tianyaxiang/obsidian-mneme#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tianyaxiang/obsidian-mneme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tianyaxiang/obsidian-mneme/issues"
+  },
   "author": "NeuraPress",
   "license": "MIT",
   "devDependencies": {

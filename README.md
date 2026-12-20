@@ -1,6 +1,7 @@
 # Mneme 错题库（Obsidian 插件）
 
 [![GitHub Release](https://img.shields.io/github/v/release/tianyaxiang/obsidian-mneme?style=flat-square)](https://github.com/tianyaxiang/obsidian-mneme/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/tianyaxiang/obsidian-mneme/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/tianyaxiang/obsidian-mneme/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Obsidian](https://img.shields.io/badge/Obsidian-%3E%3D1.7.2-7C3AED?style=flat-square)](https://obsidian.md)
 [![Platform](https://img.shields.io/badge/Platform-Desktop%20%26%20Mobile-2ea44f?style=flat-square)](#平台说明)
