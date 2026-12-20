@@ -1,10 +1,10 @@
 {
   "id": "neurapress-mneme",
-  "name": "Mneme Mistake Book (错题库)",
+  "name": "Mneme Mistake Book",
   "version": "0.2.0",
   "minAppVersion": "1.7.2",
-  "description": "Spaced-repetition mistake notebook with photo capture, error-cause tracking, exam paper printing, and mastery reports (初高中错题库：拍照录入、艾宾浩斯复习、智能组卷打印).",
+  "description": "Spaced-repetition mistake notebook with photo capture, error-cause tracking, exam paper printing, and mastery reports.",
   "author": "NeuraPress",
-  "authorUrl": "https://neurapress.com",
+  "authorUrl": "https://github.com/tianyaxiang",
   "isDesktopOnly": false
 }
