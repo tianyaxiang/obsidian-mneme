@@ -1,7 +1,7 @@
 {
   "id": "neurapress-mneme",
   "name": "Mneme Mistake Book",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAppVersion": "1.7.2",
   "description": "Spaced-repetition mistake notebook with photo capture, error-cause tracking, exam paper printing, and mastery reports.",
   "author": "NeuraPress",

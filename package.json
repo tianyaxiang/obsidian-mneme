@@ -1,6 +1,6 @@
 {
   "name": "obsidian-mneme",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Mneme — Obsidian 错题库（初高中错题收集、艾宾浩斯复习、组卷打印）",
   "main": "main.js",
   "scripts": {

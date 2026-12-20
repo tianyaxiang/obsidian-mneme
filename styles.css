@@ -6,8 +6,9 @@
   padding: var(--size-4-4);
   container-type: inline-size;
 }
+.mneme-library .mneme-hidden,
 .mneme-hidden {
-  display: none !important;
+  display: none;
 }
 .mneme-today {
   display: flex;
@@ -55,7 +56,12 @@
   margin-bottom: var(--size-4-3);
 }
 .mneme-student-host {
-  display: contents;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+.mneme-student-host:empty {
+  display: none;
 }
 .mneme-student-switcher {
   font-weight: 600;
@@ -550,7 +556,7 @@ div.mneme-last-time {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  column-gap: 2em;
+  gap: 0 2em;
   text-align: center;
   color: var(--text-muted);
 }
@@ -640,14 +646,14 @@ body.mneme-print {
   margin-bottom: 12pt;
 }
 .mneme-print .mneme-question {
-  break-inside: avoid;
+  page-break-inside: avoid;
   margin-bottom: 8pt;
 }
 .mneme-print .mneme-space {
   border-bottom: 1px dashed #bbb;
 }
 .mneme-print .mneme-page-break {
-  break-before: page;
+  page-break-before: always;
   border: 0;
   margin: 0;
 }
@@ -710,14 +716,14 @@ body.mneme-print {
 }
 
 @media print {
-  body.mneme-preview {
-    zoom: 1 !important;
+  body.mneme-print.mneme-preview {
+    zoom: 1;
   }
   .mneme-question {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .mneme-page-break {
-    break-before: page;
+    page-break-before: always;
     border: 0;
     margin: 0;
   }
